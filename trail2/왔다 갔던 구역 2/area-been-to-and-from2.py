@@ -7,22 +7,30 @@ for _ in range(n):
     dir.append(di)
 
 # Please write your code here.
-x1 = 1000
 arr = [0 for _ in range(2000)]
+OFFSET = 1000
+dir_num = 0
+segments = [] 
+dxs = [-1, 1]
+x1 = 0
 for i in range(n):
     if dir[i] == 'L':
-        for j in range(x[i]):
-            nx = x1 - 1
-            arr[nx] += 1
-            x1 = nx
-    elif dir[i] == 'R':
-        for j in range(x[i]):
-            nx = x1 + 1  
-            arr[x1] += 1
-            x1 = nx
-max_cnt = 0
+        section_left = x1 - x[i]
+        section_right = x1
+        x1 -= x[i]
+    else:
+        section_left = x1
+        section_right = x1 + x[i]
+        x1 += x[i]
+    segments.append([section_left, section_right])
+
+for x1, x2 in segments:
+    x1, x2 = x1 + OFFSET, x2 + OFFSET
+    for i in range(x1, x2):
+        arr[i] += 1
+
+cnt = 0
 for elem in arr:
     if elem >= 2:
-        max_cnt += 1
-print(max_cnt)
-
+        cnt += 1
+print(cnt)
